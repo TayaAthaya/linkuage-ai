@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-page: #F7F4EE;
+    --bg-card: #FDFBF7;
+    --bg-raised: #EFE9DF;
+    --text-primary: #1F1B16;
+    --text-secondary: #5E554A;
+    --text-muted: #7B7266;
+    --hairline: rgba(31, 27, 22, 0.08);
+    --accent: #C2410C;
+    --accent-hover: #9A3412;
+  }
+
+  .dark {
+    --bg-page: #161513;
+    --bg-card: #1C1A18;
+    --bg-raised: #262421;
+    --text-primary: #EFE9DE;
+    --text-secondary: #AAA398;
+    --text-muted: #8A847A;
+    --hairline: rgba(239, 233, 222, 0.08);
+    --accent: #C2410C;
+    --accent-hover: #9A3412;
+  }
+
+  * {
+    border-color: var(--hairline);
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: "Inter", sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center h-11 px-5 rounded-[10px] bg-[#C2410C] hover:bg-[#9A3412] text-white font-medium text-sm transition-[background-color,transform] duration-150 ease-unslop active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F4EE] dark:focus-visible:ring-offset-[#161513];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center h-11 px-5 rounded-[10px] bg-[#EFE9DF] dark:bg-[#262421] hover:bg-[#E7DFD3] dark:hover:bg-[#302D29] text-[#1F1B16] dark:text-[#EFE9DE] border border-[#1F1B16]/[0.08] dark:border-[#EFE9DE]/[0.08] font-medium text-sm transition-[background-color,border-color,transform] duration-150 ease-unslop active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] focus-visible:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center h-9 px-3 rounded-[8px] text-[#5E554A] dark:text-[#AAA398] hover:text-[#1F1B16] dark:hover:text-[#EFE9DE] hover:bg-[#EFE9DF] dark:hover:bg-[#262421] font-medium text-sm transition-[background-color,color] duration-150 ease-unslop focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C];
+  }
+
+  .surface-card {
+    @apply bg-[#FDFBF7] dark:bg-[#1C1A18] rounded-2xl border border-[#1F1B16]/[0.08] dark:border-[#EFE9DE]/[0.08];
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .dark .surface-card {
+    box-shadow: inset 0 1px 0 rgba(239, 233, 222, 0.04);
+  }
+
+  .input-field {
+    @apply w-full bg-[#EFE9DF]/60 dark:bg-[#262421] border border-[#1F1B16]/[0.08] dark:border-[#EFE9DE]/[0.08] rounded-[10px] px-4 py-3 text-sm text-[#1F1B16] dark:text-[#EFE9DE] placeholder-[#7B7266] dark:placeholder-[#8A847A] focus:outline-none focus:ring-2 focus:ring-[#C2410C] focus:border-transparent transition-[border-color,box-shadow] duration-150 ease-unslop;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
